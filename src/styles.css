@@ -804,7 +804,6 @@ footer {
   margin: 2.2rem 0 0;
   padding: 0;
   list-style: none;
-  border-left: 1px solid var(--line);
 }
 
 .timeline-item {
@@ -819,13 +818,23 @@ footer {
 .timeline-item::before {
   content: '';
   position: absolute;
-  left: -6px;
+  z-index: 1;
+  left: -5px;
   top: 6px;
   width: 11px;
   height: 11px;
   border-radius: 50%;
   background: var(--bg);
   border: 2px solid var(--lime);
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: var(--line);
+  transform-origin: top;
 }
 
 .timeline-head {
@@ -972,7 +981,6 @@ main:focus {
   flex-direction: column;
   padding: 0 22px 22px;
   overflow: hidden;
-  animation: card-in 380ms ease both;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: linear-gradient(180deg, rgba(11, 24, 36, 0.76), rgba(9, 17, 27, 0.9));
@@ -1003,11 +1011,6 @@ main:focus {
 
 .project-card:hover::before {
   transform: scaleX(1);
-}
-
-@keyframes card-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 .project-figure {
@@ -1720,16 +1723,184 @@ footer b {
   }
 }
 
-/* Animaciones de entrada */
+/* ───────────── Animaciones ───────────── */
+
+/* Entradas. Son animaciones con relleno solo hacia atrás: al terminar no pisan el transform de :hover */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+}
+
+@keyframes line-up {
+  from { clip-path: inset(0 0 100%); transform: translateY(55%); }
+  to { clip-path: inset(-10% 0 -25%); transform: none; }
+}
+
+@keyframes draw-down {
+  from { transform: scaleY(0); }
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+}
+
 .js .reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .js .reveal.is-visible {
   opacity: 1;
-  transform: none;
+  animation: rise 650ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.hero h1 span,
+.hero h1 em,
+.reveal-title span,
+.reveal-title em {
+  display: inline-block;
+}
+
+.js .reveal-title:not(.is-visible) > * {
+  clip-path: inset(0 0 100%);
+}
+
+.hero h1 > *,
+.js .reveal-title.is-visible > * {
+  animation: line-up 750ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.hero h1 em,
+.js .reveal-title.is-visible em {
+  animation-delay: 110ms;
+}
+
+/* Los elementos de una misma fila entran escalonados */
+.js .project-card:nth-child(even),
+.js .skill-group:nth-child(2),
+.js .skill-group:nth-child(5),
+.js .info-panel:nth-child(2),
+.js .document-card:nth-child(2),
+.js .contact-email-row {
+  animation-delay: 90ms;
+}
+
+.js .skill-group:nth-child(3),
+.js .document-card:nth-child(3),
+.js .contact-links {
+  animation-delay: 180ms;
+}
+
+.js .timeline-item.is-visible::after {
+  animation: draw-down 1100ms 150ms cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.js .timeline-item.is-visible::before {
+  animation: pop 350ms 150ms cubic-bezier(0.3, 1.6, 0.6, 1) backwards;
+}
+
+/* Portada: el texto sube y la consola se escribe línea a línea */
+.hero-copy > :not(h1) {
+  animation: rise 650ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.hero-copy > .hero-text {
+  animation-delay: 220ms;
+}
+
+.hero-copy > .hero-actions {
+  animation-delay: 320ms;
+}
+
+@keyframes type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+.console-body dt {
+  width: fit-content;
+  animation: type 320ms steps(14) calc(400ms + var(--row) * 420ms) backwards;
+}
+
+.console-body dd {
+  animation: rise 260ms ease calc(720ms + var(--row) * 420ms) backwards;
+}
+
+.console-body div:nth-child(1) { --row: 0; }
+.console-body div:nth-child(2) { --row: 1; }
+.console-body div:nth-child(3) { --row: 2; }
+.console-body div:nth-child(4) { --row: 3; }
+
+/* Paquetes que recorren la rejilla de fondo: van sobre sus líneas, múltiplos de 64px */
+.packets {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 110vh;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 30%, #000 20%, transparent 75%);
+}
+
+.packets i {
+  position: absolute;
+  top: 192px;
+  left: 0;
+  width: 110px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan));
+  transform: translateX(-110px);
+  animation: packet-x 9s linear infinite;
+}
+
+.packets i:nth-child(2) {
+  top: 640px;
+  background: linear-gradient(90deg, transparent, var(--lime));
+  animation-delay: 4s;
+}
+
+.packets i:nth-child(n + 3) {
+  top: 0;
+  left: 832px;
+  width: 1px;
+  height: 110px;
+  background: linear-gradient(transparent, var(--lime));
+  transform: translateY(-110px);
+  animation: packet-y 9s linear 2s infinite;
+}
+
+.packets i:nth-child(4) {
+  left: 320px;
+  background: linear-gradient(transparent, var(--cyan));
+  animation-delay: 6.5s;
+}
+
+@keyframes packet-x {
+  45%, 100% { transform: translateX(100vw); }
+}
+
+@keyframes packet-y {
+  40%, 100% { transform: translateY(110vh); }
+}
+
+/* Progreso de lectura en la cabecera, donde el navegador lo permite sin JavaScript */
+.topbar::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--lime));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@supports (animation-timeline: scroll()) {
+  .topbar::after {
+    animation: progress linear;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes progress {
+  to { transform: scaleX(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1746,7 +1917,14 @@ footer b {
 
   .js .reveal {
     opacity: 1;
-    transform: none;
+  }
+
+  .js .reveal-title > * {
+    clip-path: none !important;
+  }
+
+  .packets {
+    display: none;
   }
 }
 

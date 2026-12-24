@@ -17,8 +17,8 @@ const sectionNumber = (id: (typeof sectionIds)[number]) => String(sectionIds.ind
 
 function SectionTitle({ lines }: { lines: string[] }) {
   return (
-    <h2>
-      {lines[0]}
+    <h2 className="reveal-title">
+      <span>{lines[0]}</span>
       <br />
       <em>{lines[1]}</em>
     </h2>
@@ -89,7 +89,7 @@ export function App({ lang }: { lang: Lang }) {
     return () => observer.disconnect()
   }, [])
 
-  // Animación de entrada al hacer scroll
+  // Animación de entrada al hacer scroll. Al filtrar se montan tarjetas nuevas y hay que observarlas
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -103,9 +103,9 @@ export function App({ lang }: { lang: Lang }) {
       { rootMargin: '0px 0px -8% 0px' },
     )
 
-    document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => observer.observe(el))
+    document.querySelectorAll('.reveal:not(.is-visible), .reveal-title:not(.is-visible)').forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [])
+  }, [filter])
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
@@ -141,6 +141,8 @@ export function App({ lang }: { lang: Lang }) {
 
   return (
     <div className="app-shell">
+      <div className="packets" aria-hidden="true"><i /><i /><i /><i /></div>
+
       <a className="skip-link" href="#contenido">
         {t.ui.skip}
       </a>
@@ -199,10 +201,10 @@ export function App({ lang }: { lang: Lang }) {
 
       <main id="contenido" tabIndex={-1}>
         <section className="hero" id="inicio">
-          <div className="hero-copy reveal is-visible">
+          <div className="hero-copy">
             <p className="eyebrow"><span>01</span> / {t.hero.eyebrow}</p>
             <h1>
-              {t.hero.title[0]}
+              <span>{t.hero.title[0]}</span>
               <br />
               <em>{t.hero.title[1]}</em>
             </h1>
@@ -255,19 +257,19 @@ export function App({ lang }: { lang: Lang }) {
             />
           </div>
 
-          <div className="profile-content reveal">
+          <div className="profile-content">
             <div>
-              <p className="kicker">{t.profile.kicker}</p>
+              <p className="kicker reveal">{t.profile.kicker}</p>
               <SectionTitle lines={t.profile.title} />
             </div>
 
-            <div className="profile-copy">
+            <div className="profile-copy reveal">
               {t.profile.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
-            <dl className="stats">
+            <dl className="stats reveal">
               {t.profile.stats.map((stat) => (
                 <div key={stat.label}>
                   <dt>{stat.label}</dt>
@@ -281,10 +283,10 @@ export function App({ lang }: { lang: Lang }) {
         <section className="projects section-grid" id="proyectos">
           <div className="section-label"><span>{sectionNumber('proyectos')}</span><span>{t.projectsSection.label}</span></div>
 
-          <div className="projects-content reveal">
+          <div className="projects-content">
             <div className="section-heading">
               <div>
-                <p className="kicker">{t.projectsSection.kicker}</p>
+                <p className="kicker reveal">{t.projectsSection.kicker}</p>
                 <SectionTitle lines={t.projectsSection.title} />
               </div>
 
@@ -308,7 +310,7 @@ export function App({ lang }: { lang: Lang }) {
 
             <div className="project-list">
               {visibleProjects.map((project) => (
-                <article className="project-card" key={project.title} data-category={project.category}>
+                <article className="project-card reveal" key={project.title} data-category={project.category}>
                   <ProjectImage project={project} lang={lang} />
 
                   <div className="project-top">
@@ -380,13 +382,13 @@ export function App({ lang }: { lang: Lang }) {
         <section className="experience section-grid" id="experiencia">
           <div className="section-label"><span>{sectionNumber('experiencia')}</span><span>{t.experience.label}</span></div>
 
-          <div className="experience-content reveal">
-            <p className="kicker">{t.experience.kicker}</p>
+          <div className="experience-content">
+            <p className="kicker reveal">{t.experience.kicker}</p>
             <SectionTitle lines={t.experience.title} />
 
             <ol className="timeline">
               {t.experience.items.map((job) => (
-                <li className="timeline-item" key={job.company}>
+                <li className="timeline-item reveal" key={job.company}>
                   <div className="timeline-head">
                     <span className="timeline-period">{job.period}</span>
                     <h3>{job.role}</h3>
@@ -406,13 +408,13 @@ export function App({ lang }: { lang: Lang }) {
         <section className="stack section-grid" id="stack">
           <div className="section-label"><span>{sectionNumber('stack')}</span><span>{t.stack.label}</span></div>
 
-          <div className="stack-content reveal">
-            <p className="kicker">{t.stack.kicker}</p>
+          <div className="stack-content">
+            <p className="kicker reveal">{t.stack.kicker}</p>
             <SectionTitle lines={t.stack.title} />
 
             <div className="skill-groups">
               {t.stack.groups.map((group) => (
-                <div className="skill-group" key={group.title}>
+                <div className="skill-group reveal" key={group.title}>
                   <h3 className="skill-group-title"><span>~/</span>{group.title}</h3>
                   <p className="skill-group-summary">{group.summary}</p>
                   <ul className="skill-cloud">
@@ -429,11 +431,11 @@ export function App({ lang }: { lang: Lang }) {
         <section className="certification section-grid" id="certificaciones">
           <div className="section-label"><span>{sectionNumber('certificaciones')}</span><span>{t.certification.label}</span></div>
 
-          <div className="certification-content reveal">
-            <p className="kicker">{t.certification.kicker}</p>
+          <div className="certification-content">
+            <p className="kicker reveal">{t.certification.kicker}</p>
             <SectionTitle lines={t.certification.title} />
 
-            <article className="cert-card">
+            <article className="cert-card reveal">
               <div className="cert-head">
                 <div className="cert-badge" aria-hidden="true">
                   <span>CCNA</span>
@@ -481,13 +483,13 @@ export function App({ lang }: { lang: Lang }) {
         <section className="education section-grid" id="formacion">
           <div className="section-label"><span>{sectionNumber('formacion')}</span><span>{t.education.label}</span></div>
 
-          <div className="education-content reveal">
-            <p className="kicker">{t.education.kicker}</p>
+          <div className="education-content">
+            <p className="kicker reveal">{t.education.kicker}</p>
             <SectionTitle lines={t.education.title} />
 
             <div className="education-list">
               {t.education.items.map((item) => (
-                <div className="education-row" key={item.badge}>
+                <div className="education-row reveal" key={item.badge}>
                   <span>{item.period}</span>
                   <strong>{item.title}</strong>
                   <span className="education-badge">{item.badge}</span>
@@ -496,7 +498,7 @@ export function App({ lang }: { lang: Lang }) {
             </div>
 
             <div className="education-extra">
-              <div className="info-panel">
+              <div className="info-panel reveal">
                 <h3><span>~/</span>{t.education.extraTitle}</h3>
                 <ul>
                   {t.education.extra.map((course) => (
@@ -505,7 +507,7 @@ export function App({ lang }: { lang: Lang }) {
                 </ul>
               </div>
 
-              <div className="info-panel">
+              <div className="info-panel reveal">
                 <h3><span>~/</span>{t.education.languagesTitle}</h3>
                 <ul className="language-list">
                   {t.education.languages.map((language) => (
@@ -523,13 +525,13 @@ export function App({ lang }: { lang: Lang }) {
         <section className="documents section-grid" id="documentos">
           <div className="section-label"><span>{sectionNumber('documentos')}</span><span>{t.documents.label}</span></div>
 
-          <div className="documents-content reveal">
-            <p className="kicker">{t.documents.kicker}</p>
+          <div className="documents-content">
+            <p className="kicker reveal">{t.documents.kicker}</p>
             <SectionTitle lines={t.documents.title} />
 
             <div className="document-list">
               {t.documents.items.map((doc) => (
-                <a key={doc.file} className="document-card" href={`${base}${doc.file}`} download={doc.file}>
+                <a key={doc.file} className="document-card reveal" href={`${base}${doc.file}`} download={doc.file}>
                   <span className="document-icon" aria-hidden="true">PDF</span>
                   <span className="document-info">
                     <strong>{doc.title}</strong>
@@ -546,13 +548,13 @@ export function App({ lang }: { lang: Lang }) {
         <section className="contact section-grid" id="contacto">
           <div className="section-label"><span>{sectionNumber('contacto')}</span><span>{t.contact.label}</span></div>
 
-          <div className="contact-content reveal">
-            <p className="kicker">{t.contact.kicker}</p>
+          <div className="contact-content">
+            <p className="kicker reveal">{t.contact.kicker}</p>
             <SectionTitle lines={t.contact.title} />
 
-            <p className="contact-text">{t.contact.text}</p>
+            <p className="contact-text reveal">{t.contact.text}</p>
 
-            <div className="contact-email-row">
+            <div className="contact-email-row reveal">
               <a className="button button-primary contact-email" href={mailto}>
                 {t.contact.write} <span aria-hidden="true">↗</span>
               </a>
@@ -562,7 +564,7 @@ export function App({ lang }: { lang: Lang }) {
               <span className="sr-only" role="status">{copied ? t.ui.copiedStatus : ''}</span>
             </div>
 
-            <div className="contact-links">
+            <div className="contact-links reveal">
               {socialLinks.map((link) => (
                 <a key={link.label} className="contact-link" href={link.href} target="_blank" rel="noreferrer">
                   <SocialIcon id={link.id} size={16} /> {link.label} <span aria-hidden="true">↗</span>

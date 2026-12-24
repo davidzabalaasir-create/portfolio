@@ -296,6 +296,48 @@ export const projects: Project[] = [
       },
     },
   },
+  {
+    title: 'WAZUH SIEM LAB',
+    category: 'seguridad',
+    live: false,
+    stack: ['Wazuh', 'Sysmon', 'MITRE ATT&CK'],
+    description: {
+      es: 'SIEM con Wazuh 4.14 para reunir los registros de Linux, Windows y red.',
+      en: 'Wazuh 4.14 SIEM that brings Linux, Windows and network logs together.',
+    },
+    problem: {
+      es: 'Con los registros repartidos por cada máquina, un ataque pasa desapercibido o se descubre tarde.',
+      en: 'When logs are scattered across machines, an attack goes unnoticed or is found too late.',
+    },
+    role: {
+      es: 'Laboratorio propio: arquitectura, configuración de agentes, reglas y documentación.',
+      en: 'Personal lab: architecture, agent configuration, rules and documentation.',
+    },
+    decisions: {
+      es: [
+        'Wazuh 4.14, la versión estable, en lugar de la 5.0, que estaba en pruebas al empezar.',
+        'Todo el SIEM en una sola máquina virtual, para dejar recursos a los equipos vigilados.',
+        'Bloqueo temporal, de 180 segundos, ante la fuerza bruta SSH.',
+      ],
+      en: [
+        'Wazuh 4.14, the stable release, rather than 5.0, a release candidate when I started.',
+        'The whole SIEM on a single virtual machine, leaving resources for the monitored hosts.',
+        'A temporary, 180-second block in response to SSH brute force.',
+      ],
+    },
+    result: {
+      es: 'En evolución. Configuración, reglas y documentación publicadas. Lo siguiente: probar los cinco escenarios de detección y guardar sus evidencias.',
+      en: 'In progress. Configuration, rules and documentation published. Next: test the five detection scenarios and record the evidence.',
+    },
+    image: {
+      file: 'wazuh-siem-lab.svg',
+      alt: {
+        es: 'Esquema: ubuntu-agent, windows-agent y el firewall envían registros a Wazuh, que los muestra en el dashboard y bloquea la IP del atacante',
+        en: 'Diagram: ubuntu-agent, windows-agent and the firewall send logs to Wazuh, which shows them in the dashboard and blocks the attacker’s IP',
+      },
+    },
+    repo: 'https://github.com/davidzabalaasir-create/Wazuh---Proyect',
+  },
 ]
 
 export const content = {
@@ -361,7 +403,7 @@ export const content = {
         'En mis laboratorios practico lo siguiente: servidores Linux, redes segmentadas, copias de seguridad y detección de intrusiones. Siempre con la misma idea: que otra persona pueda mantenerlo sin adivinar.',
       ],
       stats: [
-        { value: '04', label: 'laboratorios propios' },
+        { value: '05', label: 'laboratorios propios' },
         { value: '02', label: 'ciclos de FP en informática' },
         { value: '02', label: 'experiencias en IT' },
       ],
@@ -570,7 +612,7 @@ export const content = {
         'In my labs I practise what comes next: Linux servers, segmented networks, backups and intrusion detection. Always with the same idea: someone else should be able to maintain it without guesswork.',
       ],
       stats: [
-        { value: '04', label: 'personal labs' },
+        { value: '05', label: 'personal labs' },
         { value: '02', label: 'IT vocational programmes' },
         { value: '02', label: 'IT work experiences' },
       ],

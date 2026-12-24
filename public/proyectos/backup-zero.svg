@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400"><defs><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#62d9df"/></marker><marker id="al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#d2ff52"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#ffb547"/></marker></defs><rect width="640" height="400" fill="#0b1524"/><g font-family="'DM Mono',Consolas,Menlo,monospace"><rect x="24" y="150" width="160" height="90" rx="12" fill="#101d2c" stroke="#d2ff52" stroke-opacity=".8" stroke-width="1.5"/><text x="104.0" y="192.0" text-anchor="middle" font-size="18" fill="#e7f1ee">srv-01</text><text x="104.0" y="215.0" text-anchor="middle" font-size="14" fill="#9bb0b6">/srv/datos</text>
+<text x="104" y="132" text-anchor="middle" font-size="20" fill="#d2ff52">1</text>
+<path d="M184 178H242V106H308" fill="none" stroke="#62d9df" stroke-width="2" marker-end="url(#ac)"/>
+<text x="236" y="84" text-anchor="middle" font-size="14" fill="#62d9df">rsync + SSH</text>
+<path d="M184 212H242V284H308" fill="none" stroke="#ffb547" stroke-width="2" marker-end="url(#ao)"/>
+<text x="222" y="324" text-anchor="middle" font-size="14" fill="#ffb547">tar + GPG AES-256</text>
+<rect x="310" y="60" width="300" height="92" rx="12" fill="#101d2c" stroke="#62d9df" stroke-opacity=".8" stroke-width="1.5"/><text x="460.0" y="103.0" text-anchor="middle" font-size="18" fill="#e7f1ee">backup-01</text><text x="460.0" y="126.0" text-anchor="middle" font-size="14" fill="#9bb0b6">snapshots · --link-dest</text>
+<text x="460" y="44" text-anchor="middle" font-size="20" fill="#62d9df">2</text>
+<rect x="310" y="238" width="300" height="92" rx="12" fill="#101d2c" stroke="#ffb547" stroke-opacity=".8" stroke-width="1.5"/><text x="460.0" y="281.0" text-anchor="middle" font-size="18" fill="#e7f1ee">off-site</text><text x="460.0" y="304.0" text-anchor="middle" font-size="14" fill="#9bb0b6">.tar.gz.gpg + sha256</text>
+<text x="460" y="222" text-anchor="middle" font-size="20" fill="#ffb547">3</text>
+<text x="104" y="268" text-anchor="middle" font-size="14" fill="#9bb0b6">systemd timer · 02:30</text></g></svg>

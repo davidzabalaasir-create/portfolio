@@ -32,6 +32,8 @@ español (nativo) · inglés (B1) · euskera (B1)
 | `1` | 2023 — 2025 | **SMR** · Sistemas Microinformáticos y Redes · Mikeldi | ✅ completado |
 | `2` | 2025 — hoy | **ASIR** · Administración de Sistemas Informáticos en Red | 🟢 en curso |
 
+> 🎯 **Certificación en progreso: CCNA 200-301 (v2.0)** — preparándola con mi [Roadmap CCNA](https://davidzabalaasir-create.github.io/roadmap-ccna/) de 22 semanas y mi explorador interactivo [Protocolos de Red](https://protocolos-de-red-eight.vercel.app) (66 lecciones, paquetes decodificados byte a byte).
+
 <details>
 <summary><b>📚 Formación complementaria</b></summary>
 
@@ -74,8 +76,8 @@ mar 2022 — may 2022  Técnico de redes de datos (FCT) · Colegio Gaztelueta
 | **BACKUP ZERO** | sistemas | Copias 3-2-1 automatizadas con snapshots, cifrado y restauraciones verificadas. | 🟠 en evolución |
 | **SURICATA SHIELD** | seguridad | Detectar intrusiones analizando el tráfico y responder ante amenazas. | 🟠 en evolución |
 | **[EJPTV2 CHEATSHEET](https://ejptv2-pentest-cheatsheet.vercel.app)** | seguridad | Web de estudio para la eJPTv2: comandos de pentesting por fases, buscador, filtros y checklist. | 🟢 operativo |
-| **[SYSADMIN CHEATSHEET](https://davidzabalaasir-create.github.io/sysadmin-cheatsheet/)** | sistemas | Biblioteca bilingüe de 256 comandos (Linux, Windows, AD, redes, contenedores) con modo práctica y PWA. [Código](https://github.com/davidzabalaasir-create/sysadmin-cheatsheet) | 🟢 operativo |
-| **[WAZUH SIEM LAB](https://github.com/davidzabalaasir-create/Wazuh---Proyect)** | seguridad | SIEM con Wazuh: centraliza logs de Linux, Windows y red, detecta ataques (MITRE ATT&CK) y responde automáticamente. | 🟠 en evolución |
+| **[SYSADMIN CHEATSHEET](https://davidzabalaasir-create.github.io/sysadmin-cheatsheet/)** | sistemas | Biblioteca bilingüe de 546 comandos (Linux, Windows, AD, redes, contenedores) con modo práctica y PWA. [Código](https://github.com/davidzabalaasir-create/sysadmin-cheatsheet) | 🟢 operativo |
+| **[WAZUH SIEM LAB](https://github.com/davidzabalaasir-create/Wazuh---Proyect)** | seguridad | SIEM con Wazuh 4.14 para reunir los registros de Linux, Windows y red, con reglas propias y bloqueo ante fuerza bruta SSH. | 🟠 en evolución |
 
 </details>
 

@@ -1,21 +1,19 @@
-import { lazy, StrictMode, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { StrictMode, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { SocialIcon } from './SocialIcon'
-import { aisocText, content, EMAIL, projects, SOCIALS, type FilterId, type Lang, type Project } from './content'
+import { content, EMAIL, projects, SOCIALS, type FilterId, type Lang, type Project } from './content'
 import './styles.css'
 
 type Theme = 'dark' | 'light'
 
 // Orden de las secciones en la página y en el menú
-const sectionIds = ['perfil', 'proyectos', 'experiencia', 'stack', 'aisoc', 'certificaciones', 'formacion', 'documentos', 'contacto'] as const
+const sectionIds = ['perfil', 'proyectos', 'experiencia', 'stack', 'certificaciones', 'formacion', 'documentos', 'contacto'] as const
 // En escritorio solo aparecen en el menú ☰: perfil y certificación se ven al hacer scroll y contacto tiene su botón
 const menuOnly: readonly string[] = ['perfil', 'certificaciones', 'contacto']
 const filters: FilterId[] = ['todos', 'redes', 'sistemas', 'seguridad']
 const base = import.meta.env.BASE_URL
 
 const sectionNumber = (id: (typeof sectionIds)[number]) => String(sectionIds.indexOf(id) + 2).padStart(2, '0')
-
-const AiSoc = lazy(() => import('./AiSoc').then((module) => ({ default: module.AiSoc })))
 
 function SectionTitle({ lines }: { lines: string[] }) {
   return (
@@ -47,28 +45,6 @@ function ProjectImage({ project, lang }: { project: Project; lang: Lang }) {
       />
       <figcaption>{isScreenshot ? labels.screenshot : labels.diagram}</figcaption>
     </figure>
-  )
-}
-
-// La demo se descarga solo cuando el usuario se acerca a ella
-function AiSocDemo({ lang }: { lang: Lang }) {
-  const [near, setNear] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: '800px 0px' })
-    observer.observe(ref.current!)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <div className="aisoc-slot" ref={ref}>
-      {near && (
-        <Suspense>
-          <AiSoc lang={lang} />
-        </Suspense>
-      )}
-    </div>
   )
 }
 
@@ -447,18 +423,6 @@ export function App({ lang }: { lang: Lang }) {
                 </div>
               ))}
             </div>
-          </div>
-        </section>
-
-        <section className="aisoc-section section-grid" id="aisoc">
-          <div className="section-label"><span>{sectionNumber('aisoc')}</span><span>{aisocText[lang].label}</span></div>
-
-          <div className="aisoc-content reveal">
-            <p className="kicker">{aisocText[lang].kicker}</p>
-            <SectionTitle lines={aisocText[lang].title} />
-            <p className="aisoc-intro">{aisocText[lang].intro}</p>
-            <p className="aisoc-disclaimer"><span aria-hidden="true">ⓘ</span> {aisocText[lang].disclaimer}</p>
-            <AiSocDemo lang={lang} />
           </div>
         </section>
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { aisocText, severityOrder, templates, type AlertTemplate, type Severity } from './aisoc-data'
-import type { Lang } from './content'
+import { severityOrder, templates, type AlertTemplate, type Severity } from './aisoc-data'
+import { aisocText, type Lang } from './content'
 
 type Status = 'nueva' | 'contenida'
 

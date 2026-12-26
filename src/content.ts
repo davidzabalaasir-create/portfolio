@@ -133,6 +133,91 @@ export const projects: Project[] = [
     demo: 'https://ejptv2-pentest-cheatsheet.vercel.app',
   },
   {
+    title: 'WIN11-TRIAGE',
+    category: 'seguridad',
+    live: true,
+    stack: ['Python', 'Sigma', 'YARA', 'MITRE ATT&CK'],
+    description: {
+      es: 'Herramienta de triaje defensivo y respuesta a incidentes para Windows 11.',
+      en: 'Defensive triage and incident response tool for Windows 11.',
+    },
+    problem: {
+      es: 'Ante un equipo sospechoso hay demasiados procesos, tareas y conexiones que mirar, y no está claro por dónde empezar.',
+      en: 'A suspicious machine has too many processes, tasks and connections to check, and it is not clear where to start.',
+    },
+    role: {
+      es: 'Proyecto personal: desarrollo, pruebas, documentación y publicación.',
+      en: 'Personal project: development, testing, documentation and publishing.',
+    },
+    decisions: {
+      es: [
+        'Solo lectura: nunca borra, termina procesos ni sube ficheros.',
+        'Cada elemento recibe una puntuación de 0 a 100 con el motivo y su técnica de MITRE ATT&CK.',
+        'Una sola señal débil nunca basta para marcar algo como detectado.',
+      ],
+      en: [
+        'Read-only: it never deletes, kills processes or uploads files.',
+        'Every item gets a 0 to 100 score with the reason and its MITRE ATT&CK technique.',
+        'A single weak signal is never enough to flag something as detected.',
+      ],
+    },
+    result: {
+      es: 'Aplicación publicada con interfaz gráfica y línea de comandos, instalador para Windows y pruebas automáticas en cada cambio.',
+      en: 'Published app with a graphical interface and a command line, a Windows installer and automated tests on every change.',
+    },
+    image: {
+      file: 'win11-triage.webp',
+      alt: {
+        es: 'Captura de win11-triage con datos de demostración: elementos detectados, puntuación máxima y técnicas de MITRE ATT&CK',
+        en: 'win11-triage screenshot with demo data: detected items, highest score and MITRE ATT&CK techniques',
+      },
+    },
+    demo: 'https://davidzabalaasir-create.github.io/Win11_triage/',
+    repo: 'https://github.com/davidzabalaasir-create/Win11_triage',
+  },
+  {
+    title: 'BASHGAMES',
+    category: 'sistemas',
+    live: true,
+    stack: ['Bash', 'Linux', 'Docker', 'Git'],
+    description: {
+      es: 'Mini juegos para aprender Linux en una terminal de verdad.',
+      en: 'Mini games to learn Linux in a real terminal.',
+    },
+    problem: {
+      es: 'Leer sobre comandos no basta: se aprenden usándolos, y practicar en el propio equipo da miedo a romper algo.',
+      en: 'Reading about commands is not enough: you learn them by using them, and practising on your own machine feels risky.',
+    },
+    role: {
+      es: 'Proyecto personal: diseño de los juegos, desarrollo y pruebas.',
+      en: 'Personal project: game design, development and testing.',
+    },
+    decisions: {
+      es: [
+        'Las misiones validan el resultado, así que vale cualquier solución correcta.',
+        'Se puede jugar en un contenedor Docker sin red ni privilegios.',
+        'Pruebas automáticas en Linux y macOS con cada cambio.',
+      ],
+      en: [
+        'Missions check the result, so any correct solution is accepted.',
+        'It can be played in a Docker container with no network or privileges.',
+        'Automated tests on Linux and macOS for every change.',
+      ],
+    },
+    result: {
+      es: 'Juego de código abierto con misiones de Linux, Git, Docker, SSH y administración de sistemas, quiz, examen y repaso espaciado. En español.',
+      en: 'Open-source game with Linux, Git, Docker, SSH and system administration missions, a quiz, an exam and spaced repetition. In Spanish.',
+    },
+    image: {
+      file: 'bashgames.webp',
+      alt: {
+        es: 'Captura de BashGames: una misión de Git para resolver un conflicto, con los comandos que hacen falta',
+        en: 'BashGames screenshot: a Git mission about resolving a conflict, with the commands it needs',
+      },
+    },
+    repo: 'https://github.com/davidzabalaasir-create/David',
+  },
+  {
     title: 'LABORATORIO LAN',
     category: 'redes',
     live: true,
@@ -442,7 +527,7 @@ export const content = {
       resources: [
         {
           name: 'Protocolos de Red',
-          description: 'Explorador interactivo de 66 lecciones: cómo viajan los paquetes de 62 protocolos, decodificados byte a byte, con quiz y capturas para Wireshark.',
+          description: 'Explorador interactivo de 71 lecciones: cómo viajan los paquetes de 67 protocolos, decodificados byte a byte, con quiz y capturas para Wireshark.',
           meta: 'React · TypeScript · Tailwind',
           demo: 'https://protocolos-de-red-eight.vercel.app',
           repo: 'https://github.com/davidzabalaasir-create/Protocolos-de-Red',
@@ -650,7 +735,7 @@ export const content = {
       resources: [
         {
           name: 'Network Protocols',
-          description: 'Interactive explorer with 66 lessons: how packets of 62 protocols travel, decoded byte by byte, with quizzes and Wireshark captures.',
+          description: 'Interactive explorer with 71 lessons: how packets of 67 protocols travel, decoded byte by byte, with quizzes and Wireshark captures.',
           meta: 'React · TypeScript · Tailwind',
           demo: 'https://protocolos-de-red-eight.vercel.app',
           repo: 'https://github.com/davidzabalaasir-create/Protocolos-de-Red',

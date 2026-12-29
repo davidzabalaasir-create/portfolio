@@ -78,7 +78,7 @@ mar 2022 — may 2022  Técnico de redes de datos (FCT) · Colegio Gaztelueta
 | **[EJPTV2 CHEATSHEET](https://ejptv2-pentest-cheatsheet.vercel.app)** | seguridad | Web de estudio para la eJPTv2: comandos de pentesting por fases, buscador, filtros y checklist. | 🟢 operativo |
 | **[SYSADMIN CHEATSHEET](https://davidzabalaasir-create.github.io/sysadmin-cheatsheet/)** | sistemas | Biblioteca bilingüe de 546 comandos (Linux, Windows, AD, redes, contenedores) con modo práctica y PWA. [Código](https://github.com/davidzabalaasir-create/sysadmin-cheatsheet) | 🟢 operativo |
 | **[WIN11-TRIAGE](https://github.com/davidzabalaasir-create/Win11_triage)** | seguridad | Triaje defensivo de Windows 11: persistencia, procesos, red y eventos, con puntuación explicada y técnicas MITRE ATT&CK. | 🟢 operativo |
-| **[BASHGAMES](https://github.com/davidzabalaasir-create/David)** | sistemas | Mini juegos para aprender Linux, Git y Docker en una terminal de verdad. | 🟢 operativo |
+| **[BASHGAMES](https://github.com/davidzabalaasir-create/bashgames)** | sistemas | Mini juegos para aprender Linux, Git y Docker en una terminal de verdad. | 🟢 operativo |
 | **[WAZUH SIEM LAB](https://github.com/davidzabalaasir-create/Wazuh---Proyect)** | seguridad | SIEM con Wazuh 4.14 para reunir los registros de Linux, Windows y red, con reglas propias y bloqueo ante fuerza bruta SSH. | 🟠 en evolución |
 
 </details>

@@ -215,7 +215,7 @@ export const projects: Project[] = [
         en: 'BashGames screenshot: a Git mission about resolving a conflict, with the commands it needs',
       },
     },
-    repo: 'https://github.com/davidzabalaasir-create/David',
+    repo: 'https://github.com/davidzabalaasir-create/bashgames',
   },
   {
     title: 'LABORATORIO LAN',
